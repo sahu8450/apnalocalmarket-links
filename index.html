@@ -24,7 +24,11 @@
             max-width: 400px;
             width: 100%;
         }
-        h1 { color: #667eea; font-size: 24px; margin-bottom: 20px; }
+        h1 { 
+            color: #667eea; 
+            font-size: 24px; 
+            margin-bottom: 20px; 
+        }
         .spinner {
             border: 4px solid #f3f3f3;
             border-top: 4px solid #667eea;
@@ -38,7 +42,11 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        p { color: #555; margin: 15px 0; }
+        p { 
+            color: #555; 
+            margin: 15px 0; 
+            font-size: 16px;
+        }
         .btn {
             display: inline-block;
             background: #667eea;
@@ -50,70 +58,100 @@
             margin: 10px 5px;
             transition: 0.3s;
         }
-        .btn:hover { background: #5568d3; transform: scale(1.05); }
-        .btn-secondary { background: #764ba2; }
-        .btn-secondary:hover { background: #653a8a; }
+        .btn:hover { 
+            background: #5568d3; 
+            transform: scale(1.05); 
+        }
+        .btn-secondary { 
+            background: #764ba2; 
+        }
+        .btn-secondary:hover { 
+            background: #653a8a; 
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
     <div class="card">
         <h1>🛒 Apna Local Market</h1>
-        <div class="spinner"></div>
+        <div class="spinner" id="loader"></div>
         <p id="status">Opening product in app...</p>
         <div id="buttons" style="display:none; margin-top: 20px;">
             <a href="#" id="openBtn" class="btn">Open in App</a>
-            <a href="https://play.google.com/store" class="btn btn-secondary">Download App</a>
+            <a href="https://play.google.com/store/apps/details?id=com.apnalocalmarket" 
+               class="btn btn-secondary">Download App</a>
         </div>
     </div>
 
     <script>
-        const params = new URLSearchParams(window.location.search);
-        const productId = params.get('id');
+        // Hash se product ID nikalo (# ke baad jo hai)
+        const productId = window.location.hash.substring(1); // # hata kar ID milegi
         
-        if (!productId) {
-            document.getElementById('status').innerHTML = '❌ Invalid link - Product ID missing';
+        console.log('🔍 Full URL:', window.location.href);
+        console.log('🔍 Hash:', window.location.hash);
+        console.log('🔍 Product ID:', productId);
+        
+        if (!productId || productId.trim() === '') {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('status').innerHTML = '<span class="error">❌ Invalid link - Product ID missing</span>';
             document.getElementById('buttons').style.display = 'block';
+            document.getElementById('openBtn').href = 'https://play.google.com/store';
+            document.getElementById('openBtn').textContent = 'Go to Play Store';
         } else {
+            // Custom scheme link banao
             const appLink = `apnalocalmarket://product?id=${productId}`;
             document.getElementById('openBtn').href = appLink;
             
-            // 1 second baad app open karo
-            setTimeout(() => {
-                window.location.href = appLink;
-            }, 1000);
+            console.log('✅ App link:', appLink);
             
-            // 3 second baad buttons dikhaao
+            // 1.5 second baad app open karo
             setTimeout(() => {
+                console.log('🚀 Redirecting to app...');
+                window.location.href = appLink;
+            }, 1500);
+            
+            // 4 second baad buttons dikhaao
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
                 document.getElementById('status').innerHTML = 'App not opening?';
                 document.getElementById('buttons').style.display = 'block';
-            }, 3000);
+            }, 4000);
         }
     </script>
 </body>
 </html>
 ```
 
-**"Commit new file"** button dabao (neeche green button)
+**Commit changes** dabao.
 
 ---
 
-## Step 4️⃣: GitHub Pages enable karo
+### `404.html` ko delete kar do (optional):
 
-1. Repository mein **Settings** par jao
-2. Left sidebar mein **Pages** option dhundo
-3. **Source** mein **"Deploy from a branch"** select karo
-4. **Branch** mein **"main"** select karo
-5. **Save** dabao
+Ab zaroorat nahi hai, kyunki hash (#) wale URLs kabhi 404 nahi dete.
 
 ---
 
-## Step 5️⃣: Link mil jayegi!
-
-2-3 minute baad tumhe link mil jayegi:
+## ✅ Ab link ye format mein hoga:
 ```
-https://YOUR_USERNAME.github.io/apnalocalmarket-links/?id=PRODUCT_ID
+https://sahu8450.github.io/apnalocalmarket-links/#9980450d-a064-47c6-9202-e6f9030ee4cd
 ```
 
-Example:
+**Notice:** `?id=` ki jagah `#` hai!
+
+---
+
+## Test karo (2-3 minute baad):
+
+1. ✅ Browser mein direct link kholo:
 ```
-https://rahul123.github.io/apnalocalmarket-links/?id=9980450d-a064-47c6-9202-e6f9030ee4cd
+   https://sahu8450.github.io/apnalocalmarket-links/#9980450d-a064-47c6-9202-e6f9030ee4cd
+```
+
+2. ✅ **F12** → **Console** dekho, ye dikhna chahiye:
+```
+   🔍 Product ID: 9980450d-a064-47c6-9202-e6f9030ee4cd
+   ✅ App link: apnalocalmarket://product?id=...
